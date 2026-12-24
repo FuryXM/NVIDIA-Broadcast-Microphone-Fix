@@ -128,7 +128,7 @@ In the **Actions** tab:
 
 1. Click **OK**.
 2. If your microphone is already set to the same volume as the one specified in the script, temporarily change its volume.
-3. Find your task in the **Task Scheduler Library**.
+3. Find the task `Automatic Microphone Volume Adjustment` in the **Task Scheduler Library**.
 4. Right-click it.
 5. Click **Run**.
 6. Wait a few seconds and check your microphone volume level.
@@ -272,7 +272,7 @@ Dans l'onglet **Actions** :
 
 1. Cliquez sur **OK**.
 2. Si votre microphone est déjà réglé sur la même valeur que celle définie dans le script, modifiez temporairement son volume.
-3. Retrouvez votre tâche dans la **Bibliothèque du Planificateur de tâches**.
+3. Retrouvez la tâche `Réglage automatique du microphone` dans la **Bibliothèque du Planificateur de tâches**.
 4. Faites un clic droit dessus.
 5. Cliquez sur **Exécuter**.
 6. Attendez quelques secondes et vérifiez le niveau sonore de votre microphone.
