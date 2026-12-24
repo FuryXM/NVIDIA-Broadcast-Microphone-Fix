@@ -141,7 +141,7 @@ Pour commencer, voici un rappel du problème : À chaque démarrage de votre PC,
 # **Étape 1 - Installer le module audio**
 
 1. Faites un clic droit sur le menu Démarrer.
-2. Ouvrez PowerShell ou Terminal (administrateur) - (Ou juste `Win + R`, écrivez `powershell` puis `Enter`).
+2. Ouvrez PowerShell ou Terminal (administrateur) - (Ou juste `Win + R`, écrivez `powershell` puis `Entrer`).
 3. Exécutez la commande suivante :
 
 ```powershell
