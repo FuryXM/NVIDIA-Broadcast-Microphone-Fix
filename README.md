@@ -1,22 +1,32 @@
 # Solution to the NVIDIA Broadcast Microphone Volume Reset Issue
 
-Hi guys, after searching for a solution for the past months, I made my own solution that is working for me rn. Just follow the steps that I'm sharing here and it should clear the problem. I will make an EN and a FR version of this solution, first EN.\
-\
-Just to confirm the problem : at each launch of your pc, NVidia Broadcast is putting the main active mic at 0, it affects Nvidia Shadowplay AND your current mic volume to 0. So the solution is to create a script from Powershell to set up the mic volume some secs after the pc launch, here is how to do it :&#x20;
+Hi everyone!
 
-# **Step 1 - Install the audio module**
+After searching for a solution for several months, I finally came up with my own solution, which is currently working for me.
+
+Simply follow the steps below and this should hopefully fix the issue. I will be publishing both an EN and an FR version of this solution. Here is the English version first.
+
+First, let's briefly go over the issue:
+
+Every time you start your PC, NVIDIA Broadcast resets the volume of your currently active primary microphone to 0. This affects both NVIDIA ShadowPlay and your actual microphone volume.
+
+The solution is to create a PowerShell script that automatically sets your microphone volume a few seconds after your PC starts.
+
+Here's how to do it:
+
+# **Step 1 — Install the audio module**
 
 1. Right-click the Start menu.
-2. Open PowerShell or Terminal (Admin).
-3. Run:&#x20;
-```
+2. Open PowerShell or Terminal (Administrator) - (Or just `Win + R`, write `powershell` then `Enter`).
+3. Run the following command:
+
+```powershell
 Install-Module -Name AudioDeviceCmdlets -Scope CurrentUser -Force
 ```
 
-Accept the intalation of NuGet plugin, that's the only way to create a task at the launch of pc later.\
+Accept the installation of the additional NuGet package. This is required to create a task that will automatically run when your PC starts later on.
 
-
-# **Step 2 - Create the folder**
+# **Step 2 — Create the folder**
 
 1. Open File Explorer.
 2. Navigate to `C:\`.
@@ -24,122 +34,113 @@ Accept the intalation of NuGet plugin, that's the only way to create a task at t
 
 Resulting path: `C:\Scripts`
 
+# **Step 3 — Create the PowerShell script**
 
-
-# **Step 3 - Create the PowerShell script**
-
-1. Open Notepad or a new Memo.
+1. Open Notepad (or a new text editor document).
 2. Paste the following code:
 
-\
-Import-Module AudioDeviceCmdlets\
-\
-\# Wait for Windows audio initialization\
-Start-Sleep -Seconds 5\
-\
-\# Set microphone volume to 78 %\
-\# Repeat for 30 seconds\
-for ($i = 1; $i -le 15; $i++) {\
-&#x20;   try {\
-&#x20;       Set-AudioDevice -RecordingVolume 78\
-&#x20;   }\
-&#x20;   catch {\
-&#x20;       \# Retry on next iteration\
-&#x20;   }\
-\
-&#x20;   Start-Sleep -Seconds 2\
-}\
+```powershell
+Import-Module AudioDeviceCmdlets
 
+# Wait for Windows audio initialization
+Start-Sleep -Seconds 5
+
+# Set microphone volume to 78%
+# Repeat the operation for 30 seconds
+for ($i = 1; $i -le 15; $i++) {
+    try {
+        Set-AudioDevice -RecordingVolume 78
+    }
+    catch {
+        # Retry on the next iteration
+    }
+
+    Start-Sleep -Seconds 2
+}
+```
 
 3. Save the file as `C:\Scripts\Micro78.ps1`.
 
-The file name has no impact at all, but keep it for the next parts or remember to change it at every step if you really want to.
+The filename itself doesn't matter at all. However, keep this name for the following steps, or remember to change it wherever necessary if you decide to use a different name.
 
+### About the script:
 
+1. **`$i -le 15`** determines how many times the script will repeat the operation. This helps ensure that your microphone volume is properly set.
+2. **`-RecordingVolume 78`** determines the volume level your microphone will be set to when the script runs. You can change this value to suit your preferences, from 1 to 100.
+3. **`Start-Sleep -Seconds 5`** determines how long the script waits before starting. If your PC takes longer to boot and initialize its audio devices, you can increase this delay. You can go up to 60 seconds or even longer, but I haven't tested those durations.
 
-About the script :&#x20;
-
-1. The : $i -le 15 is the number of repetitions of the script to ensure that your volume is well setted.
-2. The : -RecordingVolume 78 is the volume setted at the launch with the script. Change the value by anything you want if you need to, from 1 to 100.
-3. The : Start-Sleep -Seconds 5 is the seconds needed to start the script. If you want to take more time if your PC is struggling at the start, then add some time, you can go to 60 secs if you want to, even more but not tested.
-
-
-
-# **Step 4 - Create the launcher**
+# **Step 4 — Create the launcher**
 
 1. Open a new Notepad window.
-2. Paste this code:
+2. Paste the following code:
 
-\
-Set WshShell = CreateObject("WScript.Shell")\
-\
-WshShell.Run "powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File ""C:\Scripts\Micro78.ps1""", 0, False\
+```vbscript
+Set WshShell = CreateObject("WScript.Shell")
 
+WshShell.Run "powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File ""C:\Scripts\Micro78.ps1""", 0, False
+```
 
-3. Save it as `C:\Scripts\LancerMicro.vbs`.
+3. Save the file as `C:\Scripts\LancerMicro.vbs`.
 
-Your Scripts in C: folder should contain:
+Your `Scripts` folder, located on your C: drive, should now contain:
 
 - `Micro78.ps1`
 - `LancerMicro.vbs`
 
-
-
-# **Step 5 - Open Task Scheduler**
+# **Step 5 — Open Task Scheduler**
 
 1. Press `Win + R`.
 2. Type `taskschd.msc`.
 3. Press Enter.
-4. Click **Create Task**.
+4. Click on **Create Task**.
 
+# **Step 6 — Configure the task**
 
+In the **General** tab:
 
-# **Step 6 - Configure the task**
-
-Under the **General** tab:
-
-- Name: `Automatic microphone adjustment`
+- Name: `Automatic Microphone Volume Adjustment`
 - Select **Run only when user is logged on**.
 
+# **Step 7 — Configure the trigger**
 
+In the **Triggers** tab:
 
-# **Step 7 - Configure the trigger**
-
-Under **Triggers**:
-
-1. Click New.
+1. Click **New**.
 2. Select **At log on**.
 3. Select your user account if necessary.
-4. Click OK.
+4. Click **OK**.
 
+# **Step 8 — Configure the launcher**
 
+In the **Actions** tab:
 
-# **Step 8 - Configure the launcher**
-
-Under **Actions**:
-
-1. Click New.
+1. Click **New**.
 2. Select **Start a program**.
-3. Enter:
+3. Fill in the following fields:
 
-| Program/script | `wscript.exe`                  |
-| -------------- | ------------------------------ |
-| Add arguments  | `"C:\Scripts\LancerMicro.vbs"` |
-| Start in       | `C:\Scripts`                   |
+| Field | Value |
+|---|---|
+| Program/script | `wscript.exe` |
+| Add arguments | `"C:\Scripts\LancerMicro.vbs"` |
+| Start in | `C:\Scripts` |
 
+# **Step 9 — Finish and test**
 
-
-# **Step 9 - Finish and test**
-
-1. Click OK.
-2. Change the volume if you're already to the same value as the script's one.
-3. Find your task in Task Scheduler Library.
+1. Click **OK**.
+2. If your microphone is already set to the same volume as the one specified in the script, temporarily change its volume.
+3. Find your task in the **Task Scheduler Library**.
 4. Right-click it.
 5. Click **Run**.
-6. Wait a few seconds and check your microphone level.
-7. Try again by just restarting your PC, and it should be done!
+6. Wait a few seconds and check your microphone volume level.
+7. Test it again by simply restarting your PC. The issue should now be fixed!
+
+---
+
+I hope this solution works for you as well!
+
 
 Now the FR version : 
+
 
 # Solution au problème de réinitialisation du volume du microphone par NVIDIA Broadcast
 
@@ -160,7 +161,7 @@ Voici comment procéder :
 # **Étape 1 — Installer le module audio**
 
 1. Faites un clic droit sur le menu Démarrer.
-2. Ouvrez PowerShell ou Terminal (administrateur).
+2. Ouvrez PowerShell ou Terminal (administrateur) - (Ou juste `Win + R`, écrivez `powershell` puis `Enter`).
 3. Exécutez la commande suivante :
 
 ```powershell
