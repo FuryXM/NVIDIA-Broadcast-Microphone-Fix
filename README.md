@@ -1,18 +1,8 @@
 # Solution to the NVIDIA Broadcast Microphone Volume Reset Issue
 
-Hi everyone!
+Hi everyone! After searching for a solution for several months, I finally came up with my own solution, which is currently working for me. Simply follow the steps below and this should hopefully fix the issue. I will be publishing both an EN and an FR version of this solution. Here is the English version first.
 
-After searching for a solution for several months, I finally came up with my own solution, which is currently working for me.
-
-Simply follow the steps below and this should hopefully fix the issue. I will be publishing both an EN and an FR version of this solution. Here is the English version first.
-
-First, let's briefly go over the issue:
-
-Every time you start your PC, NVIDIA Broadcast resets the volume of your currently active primary microphone to 0. This affects both NVIDIA ShadowPlay and your actual microphone volume.
-
-The solution is to create a PowerShell script that automatically sets your microphone volume a few seconds after your PC starts.
-
-Here's how to do it:
+First, let's briefly go over the issue: Every time you start your PC, NVIDIA Broadcast resets the volume of your currently active primary microphone to 0. This affects both NVIDIA ShadowPlay and your actual microphone volume. The solution is to create a PowerShell script that automatically sets your microphone volume a few seconds after your PC starts. Here's how to do it:
 
 # **Step 1 - Install the audio module**
 
@@ -144,19 +134,9 @@ Now the FR version :
 
 # Solution au problème de réinitialisation du volume du microphone par NVIDIA Broadcast
 
-Salut tout le monde !
+Salut tout le monde ! Après avoir cherché une solution pendant plusieurs mois, j'ai finalement créé ma propre solution, qui fonctionne actuellement chez moi. Il suffit de suivre les étapes que je partage ici et cela devrait résoudre le problème.
 
-Après avoir cherché une solution pendant plusieurs mois, j'ai finalement créé ma propre solution, qui fonctionne actuellement chez moi.
-
-Il suffit de suivre les étapes que je partage ici et cela devrait résoudre le problème.
-
-Pour commencer, voici un rappel du problème :
-
-À chaque démarrage de votre PC, NVIDIA Broadcast remet le volume du microphone principal actif à 0. Cela affecte à la fois NVIDIA ShadowPlay et le volume actuel de votre microphone.
-
-La solution consiste donc à créer un script PowerShell qui règle automatiquement le volume du microphone quelques secondes après le démarrage du PC.
-
-Voici comment procéder :
+Pour commencer, voici un rappel du problème : À chaque démarrage de votre PC, NVIDIA Broadcast remet le volume du microphone principal actif à 0. Cela affecte à la fois NVIDIA ShadowPlay et le volume actuel de votre microphone. La solution consiste donc à créer un script PowerShell qui règle automatiquement le volume du microphone quelques secondes après le démarrage du PC. Voici comment procéder :
 
 # **Étape 1 - Installer le module audio**
 
