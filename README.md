@@ -14,7 +14,7 @@ First, let's briefly go over the issue: Every time you start your PC, NVIDIA Bro
 Install-Module -Name AudioDeviceCmdlets -Scope CurrentUser -Force
 ```
 
-Accept the installation of the additional NuGet package. This is required to create a task that will automatically run when your PC starts later on.
+Accept the installation of the additional NuGet package by pressing the letter `O` then `Enter`.
 
 # **Step 2 - Create the folder**
 
@@ -148,7 +148,7 @@ Pour commencer, voici un rappel du problème : À chaque démarrage de votre PC,
 Install-Module -Name AudioDeviceCmdlets -Scope CurrentUser -Force
 ```
 
-Acceptez l'installation du module complémentaire NuGet. C'est nécessaire pour pouvoir créer une tâche qui se lancera automatiquement au démarrage du PC par la suite.
+Acceptez l'installation du module complémentaire NuGet en appuyant sur la lettre `O` puis `Entrer`.
 
 # **Étape 2 - Créer le dossier**
 
