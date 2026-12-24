@@ -1,4 +1,4 @@
-Solution to the NVIDIA Broadcast Microphone Volume Reset Issue
+# Solution to the NVIDIA Broadcast Microphone Volume Reset Issue
 
 Hi guys, after searching for a solution for the past months, I made my own solution that is working for me rn. Just follow the steps that I'm sharing here and it should clear the problem. I will make an EN and a FR version of this solution, first EN.\
 \
