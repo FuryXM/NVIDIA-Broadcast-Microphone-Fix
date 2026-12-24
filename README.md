@@ -148,7 +148,7 @@ Salut tout le monde !
 
 Après avoir cherché une solution pendant plusieurs mois, j'ai finalement créé ma propre solution, qui fonctionne actuellement chez moi.
 
-Il suffit de suivre les étapes que je partage ici et cela devrait résoudre le problème. Je vais publier une version EN et une version FR de cette solution. Voici d'abord la version française.
+Il suffit de suivre les étapes que je partage ici et cela devrait résoudre le problème.
 
 Pour commencer, voici un rappel du problème :
 
